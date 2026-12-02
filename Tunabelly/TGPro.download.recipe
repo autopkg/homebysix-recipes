@@ -10,10 +10,10 @@
 	<string>com.github.homebysix.download.TGPro</string>
 	<key>Input</key>
 	<dict>
-		<key>NAME</key>
-		<string>TG Pro</string>
 		<key>DOWNLOAD_URL</key>
 		<string>https://www.tunabellysoftware.com/latest/TG_Pro.dmg</string>
+		<key>NAME</key>
+		<string>TG Pro</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.3</string>
