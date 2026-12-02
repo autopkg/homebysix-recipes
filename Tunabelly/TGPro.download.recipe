@@ -12,6 +12,8 @@
 	<dict>
 		<key>NAME</key>
 		<string>TG Pro</string>
+		<key>DOWNLOAD_URL</key>
+		<string>https://www.tunabellysoftware.com/latest/TG_Pro.dmg</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.3</string>
@@ -20,17 +22,10 @@
 		<dict>
 			<key>Arguments</key>
 			<dict>
-				<key>appcast_url</key>
-				<string>https://www.tunabellysoftware.com/resources/sparkle/tgpro.xml</string>
-			</dict>
-			<key>Processor</key>
-			<string>SparkleUpdateInfoProvider</string>
-		</dict>
-		<dict>
-			<key>Arguments</key>
-			<dict>
 				<key>filename</key>
-				<string>%NAME%-%version%.dmg</string>
+				<string>%NAME%.dmg</string>
+				<key>url</key>
+				<string>%DOWNLOAD_URL%</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLDownloader</string>
@@ -51,6 +46,15 @@
 			</dict>
 			<key>Processor</key>
 			<string>CodeSignatureVerifier</string>
+		</dict>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>input_plist_path</key>
+				<string>%pathname%/TG Pro.app/Contents/Info.plist</string>
+			</dict>
+			<key>Processor</key>
+			<string>Versioner</string>
 		</dict>
 	</array>
 </dict>
