@@ -68,8 +68,47 @@ DOCKER_PATHS=(
 	"/Library/PrivilegedHelperTools/com.docker.hyperkit"
 	"/Library/PrivilegedHelperTools/com.docker.socket"
 	"/Library/PrivilegedHelperTools/com.docker.vmnetd"
-	"/private/var/run/docker.sock"
 	"/private/var/tmp/com.docker.vmnetd.socket"
+)
+
+# Function to remove a files if they exists
+# -L also catches dangling symlinks: Docker.app is already gone when this runs,
+# so a leftover link into it (from an older Docker version, say) fails -e
+safe_remove() {
+	if [ -e "$1" ] || [ -L "$1" ]; then
+		echo "Removing: $1"
+		/bin/rm -rf "$1"
+	fi
+}
+
+# Clean up system-wide Docker files
+for path in "${DOCKER_PATHS[@]}"; do
+	safe_remove "$path"
+done
+
+# Docker Desktop links these paths to its own binaries and socket, but other
+# software uses them too (the standalone kubectl package and the AWS ECR
+# credential helper install real files here, Homebrew links into its Cellar, and
+# other container runtimes can point docker.sock at their own socket). Only
+# remove them when they are symlinks into Docker Desktop.
+remove_if_docker_link() {
+	if [ -L "$1" ]; then
+		link_target=$(/usr/bin/readlink "$1")
+		case "$link_target" in
+			*/Docker.app/*|*/.docker/*|*/Library/Containers/com.docker.docker/*)
+				safe_remove "$1"
+				;;
+			*)
+				echo "Keeping $1: symlink to $link_target is not from Docker Desktop"
+				;;
+		esac
+	elif [ -e "$1" ]; then
+		echo "Keeping $1: not a Docker Desktop symlink"
+	fi
+}
+
+DOCKER_LINKS=(
+	"/private/var/run/docker.sock"
 	"/usr/local/bin/docker-compose"
 	"/usr/local/bin/docker-credential-desktop"
 	"/usr/local/bin/docker-credential-ecr-login"
@@ -81,17 +120,8 @@ DOCKER_PATHS=(
 	"/usr/local/bin/vpnkit"
 )
 
-# Function to remove a files if they exists
-safe_remove() {
-	if [ -e "$1" ]; then
-		echo "Removing: $1"
-		rm -rf "$1"
-	fi
-}
-
-# Clean up system-wide Docker files
-for path in "${DOCKER_PATHS[@]}"; do
-	safe_remove "$path"
+for path in "${DOCKER_LINKS[@]}"; do
+	remove_if_docker_link "$path"
 done
 
 echo "Docker Desktop system-level cleanup complete!"
