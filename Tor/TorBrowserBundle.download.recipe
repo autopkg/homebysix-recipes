@@ -19,11 +19,9 @@
 			<key>Arguments</key>
 			<dict>
 				<key>re_pattern</key>
-				<string>href="\/dist\/torbrowser\/[\d\.]+\/tor-browser-macos-([\d\.]+)\.dmg"</string>
-				<key>result_output_var_name</key>
-				<string>version</string>
+				<string>"binary" : "(?P&lt;url&gt;https://dist\.torproject\.org/torbrowser/(?P&lt;version&gt;[\d\.]+)/tor-browser-macos-[\d\.]+\.dmg)"</string>
 				<key>url</key>
-				<string>https://www.torproject.org/download/</string>
+				<string>https://aus1.torproject.org/torbrowser/update_3/release/download-macos.json</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLTextSearcher</string>
@@ -33,8 +31,6 @@
 			<dict>
 				<key>filename</key>
 				<string>%NAME%-%version%.dmg</string>
-				<key>url</key>
-				<string>https://www.torproject.org/dist/torbrowser/%version%/tor-browser-macos-%version%.dmg</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLDownloader</string>
