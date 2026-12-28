@@ -52,7 +52,7 @@ Tested values for ARCH include:
 			<key>Arguments</key>
 			<dict>
 				<key>input_path</key>
-				<string>%pathname%/T3 Code (Alpha).app</string>
+				<string>%pathname%/T3 Code (Beta).app</string>
 				<key>requirement</key>
 				<string>identifier "com.t3tools.t3code" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = ARK85ZXQ4Z</string>
 			</dict>
@@ -63,7 +63,7 @@ Tested values for ARCH include:
 			<key>Arguments</key>
 			<dict>
 				<key>input_plist_path</key>
-				<string>%pathname%/T3 Code (Alpha).app/Contents/Info.plist</string>
+				<string>%pathname%/T3 Code (Beta).app/Contents/Info.plist</string>
 				<key>plist_version_key</key>
 				<string>CFBundleShortVersionString</string>
 			</dict>
